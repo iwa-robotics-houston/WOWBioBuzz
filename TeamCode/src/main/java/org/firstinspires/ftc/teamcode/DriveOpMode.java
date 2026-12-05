@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.LauncherTest.LauncherUtils;
@@ -48,16 +49,18 @@ public class DriveOpMode extends OpMode {
     double servo_pos = 0.50;
 
     double f = 13.9;
-    double p = 167.0;
+    double p = 50;
 
     private VoltageSensor myControlHubVoltageSensor;
 
     int newVelocity = 0;
     double adj_motor_ratio = 0.75;
 
-    DcMotorEx topMotor, botMotor;
+    DcMotorEx topMotor, botMotor, passupMotor;
 
     LauncherUtils launcher = new LauncherUtils();
+
+    PIDFCoefficients motCoefficients = new PIDFCoefficients(1, 0, 0, 13.6);
 
     double distanceToGoalInches;
 
@@ -69,6 +72,9 @@ public class DriveOpMode extends OpMode {
         launcher.init(hardwareMap);
         topMotor = hardwareMap.get(DcMotorEx.class, "topMotor");
         botMotor = hardwareMap.get(DcMotorEx.class, "bottomMotor");
+
+        topMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
+        botMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
 
 
         //limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -87,7 +93,11 @@ public class DriveOpMode extends OpMode {
         passThrough.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passThrough.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        passUp = hardwareMap.get(CRServo.class, "passup");
+//        passupMotor = hardwareMap.get(CRServo.class, "passup");
+        passupMotor = hardwareMap.get(DcMotorEx.class, "passupMotor");
+        passupMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        passupMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         imu = hardwareMap.get(GoBildaPinpointDriver.class, "imu");
 
 //
@@ -132,20 +142,20 @@ public class DriveOpMode extends OpMode {
         //can be combined together or combined with launcher
         // CHANGED: same buttons, now driving a motor
         if (gamepad2.dpad_up) {
-            passThrough.setPower(1);
+            passThrough.setPower(.8);
         } else if (gamepad2.dpad_down) {
-            passThrough.setPower(-1);
+            passThrough.setPower(-.8);
         } else {
             passThrough.setPower(0);
         }
 
 
         if (gamepad2.dpad_right) {
-            passUp.setPower(1);
+            passupMotor.setPower(1);
         } else if (gamepad2.dpad_left) {
-            passUp.setPower(-1);
+            passupMotor.setPower(-1);
         } else {
-            passUp.setPower(0);
+            passupMotor.setPower(0);
         }
 
         // NEW: turret. gamepad2 right stick left/right aims, left bumper recenters
@@ -175,6 +185,10 @@ public class DriveOpMode extends OpMode {
             topMotor.setVelocity(newVelocity);
             botMotor.setVelocity(-newVelocity);
         }
+
+        telemetry.addData("Target velocity: ", newVelocity);
+        telemetry.addData("Actual velocity: ", botMotor.getVelocity());
+
 
         /*
         //this is straight up last season's code, was hoping to use skeleton

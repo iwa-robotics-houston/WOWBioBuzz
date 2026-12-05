@@ -37,8 +37,10 @@ public class Turret {
     public void aim(double stick) {
         if (Math.abs(stick) < 0.1) {
             return; // ignore stick drift
+        } else {
+            target = Range.clip(target + stick * NUDGE_TICKS, MIN_TICKS, MAX_TICKS);
         }
-        target = Range.clip(target + stick * NUDGE_TICKS, MIN_TICKS, MAX_TICKS);
+
     }
 
     public void center() {

@@ -9,11 +9,13 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class DriveTrain {
 
     private DcMotor leftMotor, rightMotor, intakeMotor;
+//    private DcMotor passupMotor;
 
     public void init(HardwareMap hwMap) {
         leftMotor = hwMap.get(DcMotor.class, "leftDrive");
         rightMotor = hwMap.get(DcMotor.class, "rightDrive");
         intakeMotor = hwMap.get(DcMotor.class, "intake");
+//        passupMotor = hwMap.get(DcMotor.class, "passup");
 
 
         leftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -21,6 +23,8 @@ public class DriveTrain {
         leftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+//        passupMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
 
 //        servo = hwMap.get(Servo.class, "_servo");
     }
@@ -39,6 +43,7 @@ public class DriveTrain {
 
         leftMotor.setPower(leftPower);
         rightMotor.setPower(rightPower);
+
     }
 
 
@@ -46,6 +51,12 @@ public class DriveTrain {
         intakeMotor.setPower(getstuff*.5);
 
     }
+
+//    public void passUp(double passpower) {
+//        passupMotor.setPower(passpower);
+//
+//    }
+
 
     public void tankdrive(double leftPower, double rightPower) {
 
