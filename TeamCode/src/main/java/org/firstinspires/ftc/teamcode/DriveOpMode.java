@@ -49,7 +49,7 @@ public class DriveOpMode extends OpMode {
     double servo_pos = 0.50;
 
     double f = 13.9;
-    double p = 50;
+    double p = 150;
 
     private VoltageSensor myControlHubVoltageSensor;
 
