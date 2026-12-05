@@ -60,7 +60,7 @@ public class DriveOpMode extends OpMode {
 
     LauncherUtils launcher = new LauncherUtils();
 
-    PIDFCoefficients motCoefficients = new PIDFCoefficients(1, 0, 0, 13.6);
+    PIDFCoefficients motCoefficients = new PIDFCoefficients(150, 0, 0, 13.6);
 
     double distanceToGoalInches;
 
@@ -75,6 +75,7 @@ public class DriveOpMode extends OpMode {
 
         topMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
         botMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
+        botMotor.setPositionPIDFCoefficients(5.0);
 
 
         //limelight = hardwareMap.get(Limelight3A.class, "limelight");
