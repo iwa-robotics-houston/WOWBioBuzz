@@ -67,6 +67,10 @@ public class DriveOpMode extends OpMode {
     @Override
     public void init() {
 
+        //HELLO PLEASE READ ME!!!
+        //This code is being used as the framework for a BLUE teleop, therefore a seperate
+        //teleop must also be created for RED when we have implemented turret in this one
+        // --Carys
 
         drive.init(hardwareMap);
         launcher.init(hardwareMap);
@@ -95,7 +99,7 @@ public class DriveOpMode extends OpMode {
         passThrough.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 //        passupMotor = hardwareMap.get(CRServo.class, "passup");
-        passupMotor = hardwareMap.get(DcMotorEx.class, "passupMotor");
+        passupMotor = hardwareMap.get(DcMotorEx.class, "passUpMotor");
         passupMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passupMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
@@ -170,7 +174,7 @@ public class DriveOpMode extends OpMode {
 
 
         if (gamepad2.yWasPressed()) {
-            newVelocity = 1400;
+            newVelocity = 1100;
             topMotor.setVelocity(newVelocity);
             botMotor.setVelocity(-newVelocity);
         } else if (gamepad2.aWasPressed()) {
@@ -188,17 +192,32 @@ public class DriveOpMode extends OpMode {
         }
 
         telemetry.addData("Target velocity: ", newVelocity);
-        telemetry.addData("Actual velocity: ", botMotor.getVelocity());
+        telemetry.addData("Bottom velocity: ", botMotor.getVelocity());
+        telemetry.addData("Top velocity: ", topMotor.getVelocity());
+        telemetry.addData("Pass velocity: ", passupMotor.getVelocity());
 
+        //Button for drivers, can switch when hive tips so turret can swap sides
+        if (gamepad1.aWasPressed())
+        {
+            limelight.pipelineSwitch(2);
+            telemetry.addLine("I'm looking at the BLUE FLOWER side!");
+        }
+        else if (gamepad1.bWasPressed())
+        {
+            limelight.pipelineSwitch(0);
+            telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
+        }
 
         /*
         //this is straight up last season's code, was hoping to use skeleton
         limelight.uploadPipeline();
         limelight.scanGoal();
-        if (limelight.resultWorks() && limelight.getTa() > 1.7) {
-
-        } else if (limelight.resultWorks() && limelight.getTa() < 1.7) {
-
+        if (limelight.resultWorks() && limelight.getTx() > 1.7)
+        {
+            turret.setPower(-1);
+        }
+        else if (limelight.resultWorks() && limelight.getTx() < 1.7) {
         */
+
     }
 }
