@@ -82,8 +82,8 @@ public class DriveOpMode extends OpMode {
         pulley.init(hardwareMap);
         pulley.servoStop();
 
-
-        //limelight.init(hardwareMap);
+        limelight = new Limelight();
+        limelight.initLimelight(hardwareMap);
 
         turret.init(hardwareMap);                 // NEW
         intake = hardwareMap.get(DcMotorEx.class, "intake");
@@ -203,8 +203,10 @@ public class DriveOpMode extends OpMode {
             telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
         }
 
+
         //this is straight up last season's code, was hoping to use skeleton
-        //limelight.uploadPipeline();
+        //error for this, "attempt to invoke virtual method on null object reference"
+        limelight.updateLimelight();
         limelight.scanHive();
         if (limelight.resultWorks() && limelight.getTx() > 1.7)
         {

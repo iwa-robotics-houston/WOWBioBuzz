@@ -1,11 +1,8 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
-import java.util.List;
 
 //Hello!! I am Carys, and I am making the limelight mechanism for the turret
 //This is based off of Sophie's code from last year
@@ -31,17 +28,15 @@ public class Limelight{
         //motifDetected = false;
     }
 
-    public LLResult updateLimelight(){
+    public void updateLimelight(){
         if(limelight != null){
             if(limelightIsOff){
                 limelight.start();
                 limelightIsOff = !limelightIsOff;
             }
             result = limelight.getLatestResult();
-            return result;
         }
 
-        return null;
     }
 
     public void pipelineSwitch(int ppSwitch){
