@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.LauncherTest.LauncherUtils;
 import org.firstinspires.ftc.teamcode.mechanisms.DriveTrain;
+import org.firstinspires.ftc.teamcode.mechanisms.Limelight;
 import org.firstinspires.ftc.teamcode.mechanisms.ServoAprilTag;
 import org.firstinspires.ftc.teamcode.mechanisms.Turret;   // NEW
 
@@ -28,7 +29,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Turret;   // NEW
 @TeleOp
 public class DriveOpMode extends OpMode {
 
-    private Limelight3A limelight;
+    Limelight limelight;
     ServoAprilTag pulley = new ServoAprilTag();
     //this is just the pulley, can fix later
 
@@ -45,17 +46,12 @@ public class DriveOpMode extends OpMode {
 
     double lateral, axial;
     double tx, ty, ta;
-
     double servo_pos = 0.50;
-
     double f = 13.9;
     double p = 150;
-
     private VoltageSensor myControlHubVoltageSensor;
-
     int newVelocity = 0;
     double adj_motor_ratio = 0.75;
-
     DcMotorEx topMotor, botMotor, passupMotor;
 
     LauncherUtils launcher = new LauncherUtils();
@@ -81,14 +77,13 @@ public class DriveOpMode extends OpMode {
         botMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
         botMotor.setPositionPIDFCoefficients(5.0);
 
-
-        //limelight = hardwareMap.get(Limelight3A.class, "limelight");
         telemetry.setMsTransmissionInterval(11);
-        //limelight.pipelineSwitch(7);
-        //hi what is this pipeline for --Carys
 
         pulley.init(hardwareMap);
         pulley.servoStop();
+
+
+        //limelight.init(hardwareMap);
 
         turret.init(hardwareMap);                 // NEW
         intake = hardwareMap.get(DcMotorEx.class, "intake");
@@ -98,7 +93,7 @@ public class DriveOpMode extends OpMode {
         passThrough.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passThrough.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-//        passupMotor = hardwareMap.get(CRServo.class, "passup");
+        // passupMotor = hardwareMap.get(CRServo.class, "passup");
         passupMotor = hardwareMap.get(DcMotorEx.class, "passUpMotor");
         passupMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passupMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -208,16 +203,20 @@ public class DriveOpMode extends OpMode {
             telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
         }
 
-        /*
         //this is straight up last season's code, was hoping to use skeleton
-        limelight.uploadPipeline();
-        limelight.scanGoal();
+        //limelight.uploadPipeline();
+        limelight.scanHive();
         if (limelight.resultWorks() && limelight.getTx() > 1.7)
         {
-            turret.setPower(-1);
+            turret.update2(-.4);
         }
-        else if (limelight.resultWorks() && limelight.getTx() < 1.7) {
-        */
-
+        else if (limelight.resultWorks() && limelight.getTx() < -1.7)
+        {
+            turret.update2(.4);
+        }
+        else
+        {
+            turret.update2(0);
+        }
     }
 }

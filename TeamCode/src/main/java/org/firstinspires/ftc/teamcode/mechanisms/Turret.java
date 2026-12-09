@@ -63,6 +63,12 @@ public class Turret {
         motor.setPower(Range.clip(power, -MAX_POWER, MAX_POWER));
     }
 
+    public void update2(double motorPower)
+    {
+        motor.setPower(motorPower);
+    }
+
+
     public int getPosition() {
         return motor.getCurrentPosition();
     }

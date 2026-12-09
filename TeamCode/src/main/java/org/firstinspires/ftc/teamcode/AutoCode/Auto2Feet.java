@@ -1,4 +1,7 @@
-package org.firstinspires.ftc.teamcode.pedro.procedures;
+package org.firstinspires.ftc.teamcode.AutoCode;
+
+//This is the auto that has worked for us, will probably continue with this as our base
+// - Carys
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
