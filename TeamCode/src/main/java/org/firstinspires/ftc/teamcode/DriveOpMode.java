@@ -229,7 +229,8 @@ public class DriveOpMode extends OpMode {
 
         // adjust velocity based on button pushed
         if (gamepad2.right_trigger_pressed()) {
-            newVelocity = -1000;
+            topMotor.setVelocity(newVelocity);
+            botMotor.setVelocity(-newVelocity);
 
             // check velocity
             if (botMotor.getVelocity() < -975 && botMotor.getVelocity() > -1025) {
