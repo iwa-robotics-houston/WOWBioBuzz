@@ -226,5 +226,22 @@ public class DriveOpMode extends OpMode {
         {
             turret.update2(0);
         }
+
+        // adjust velocity based on button pushed
+        if (gamepad2.right_trigger_pressed()) {
+            newVelocity = -1000;
+
+            // check velocity
+            if (botMotor.getVelocity() < -975 && botMotor.getVelocity() > -1025) {
+
+                // start intake
+                intake.setPower(-1);
+
+                passThrough.setPower(.8);
+
+                passupMotor.setPower(1);
+            }
+
+        }
     }
 }
