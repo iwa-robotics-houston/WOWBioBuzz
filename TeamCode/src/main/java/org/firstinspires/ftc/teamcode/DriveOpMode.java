@@ -160,6 +160,7 @@ public class DriveOpMode extends OpMode {
             passupMotor.setPower(0);
         }
 
+        /*
         // NEW: turret. gamepad2 right stick left/right aims, left bumper recenters
         turret.aim(gamepad2.right_stick_x);
         if (gamepad2.left_bumper) {
@@ -168,10 +169,10 @@ public class DriveOpMode extends OpMode {
         turret.update();
         telemetry.addData("Turret pos: ", turret.getPosition());
         telemetry.addData("Turret target: ", turret.getTarget());
-
+*/
 
         if (gamepad2.yWasPressed()) {
-            newVelocity = 1100;
+            newVelocity = 1080;
             topMotor.setVelocity(newVelocity);
             botMotor.setVelocity(-newVelocity);
         } else if (gamepad2.aWasPressed()) {
@@ -194,7 +195,6 @@ public class DriveOpMode extends OpMode {
         telemetry.addData("Pass velocity: ", passupMotor.getVelocity());
 
         //Button for drivers, can switch when hive tips so turret can swap sides
-
         if (gamepad1.aWasReleased())
         {
             limelight.pipelineSwitch(2);
@@ -211,16 +211,16 @@ public class DriveOpMode extends OpMode {
         telemetry.addLine(currentSide);
         telemetry.addData("This is my Tx", limelight.getTx());
         //this is straight up last season's code, was hoping to use skeleton
-        //error for this, "attempt to invoke virtual method on null object reference"
+
         limelight.updateLimelight();
         limelight.scanHive();
-        if (limelight.resultWorks() && limelight.getTx() > 6)
+        if (limelight.resultWorks() && limelight.getTx() > 5)
         {
-            turret.update2(-.2);
+            turret.update2(-.3);
         }
-        else if (limelight.resultWorks() && limelight.getTx() < -6)
+        else if (limelight.resultWorks() && limelight.getTx() < -5)
         {
-            turret.update2(.2);
+            turret.update2(.3);
         }
         else
         {
