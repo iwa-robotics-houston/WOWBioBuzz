@@ -52,6 +52,8 @@ public class DriveOpMode extends OpMode {
     private VoltageSensor myControlHubVoltageSensor;
     int newVelocity = 0;
     double adj_motor_ratio = 0.75;
+
+    String currentSide = "not selected";
     DcMotorEx topMotor, botMotor, passupMotor;
 
     LauncherUtils launcher = new LauncherUtils();
@@ -192,29 +194,33 @@ public class DriveOpMode extends OpMode {
         telemetry.addData("Pass velocity: ", passupMotor.getVelocity());
 
         //Button for drivers, can switch when hive tips so turret can swap sides
-        if (gamepad1.aWasPressed())
+
+        if (gamepad1.aWasReleased())
         {
             limelight.pipelineSwitch(2);
-            telemetry.addLine("I'm looking at the BLUE FLOWER side!");
+            currentSide = "I'm looking at the BLUE FLOWER side!";
+            //telemetry.addLine("I'm looking at the BLUE FLOWER side!");
         }
-        else if (gamepad1.bWasPressed())
+        else if (gamepad1.bWasReleased())
         {
             limelight.pipelineSwitch(0);
-            telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
+            currentSide = "I'm looking at the BLUE OPPOSITE side!";
+            //telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
         }
 
-
+        telemetry.addLine(currentSide);
+        telemetry.addData("This is my Tx", limelight.getTx());
         //this is straight up last season's code, was hoping to use skeleton
         //error for this, "attempt to invoke virtual method on null object reference"
         limelight.updateLimelight();
         limelight.scanHive();
-        if (limelight.resultWorks() && limelight.getTx() > 1.7)
+        if (limelight.resultWorks() && limelight.getTx() > 6)
         {
-            turret.update2(-.4);
+            turret.update2(-.2);
         }
-        else if (limelight.resultWorks() && limelight.getTx() < -1.7)
+        else if (limelight.resultWorks() && limelight.getTx() < -6)
         {
-            turret.update2(.4);
+            turret.update2(.2);
         }
         else
         {
