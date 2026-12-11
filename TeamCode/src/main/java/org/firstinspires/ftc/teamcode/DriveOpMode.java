@@ -52,6 +52,8 @@ public class DriveOpMode extends OpMode {
     private VoltageSensor myControlHubVoltageSensor;
     int newVelocity = 0;
     double adj_motor_ratio = 0.75;
+
+    String currentSide = "not selected";
     DcMotorEx topMotor, botMotor, passupMotor;
 
     LauncherUtils launcher = new LauncherUtils();
@@ -82,8 +84,8 @@ public class DriveOpMode extends OpMode {
         pulley.init(hardwareMap);
         pulley.servoStop();
 
-
-        //limelight.init(hardwareMap);
+        limelight = new Limelight();
+        limelight.initLimelight(hardwareMap);
 
         turret.init(hardwareMap);                 // NEW
         intake = hardwareMap.get(DcMotorEx.class, "intake");
@@ -158,6 +160,7 @@ public class DriveOpMode extends OpMode {
             passupMotor.setPower(0);
         }
 
+        /*
         // NEW: turret. gamepad2 right stick left/right aims, left bumper recenters
         turret.aim(gamepad2.right_stick_x);
         if (gamepad2.left_bumper) {
@@ -166,10 +169,10 @@ public class DriveOpMode extends OpMode {
         turret.update();
         telemetry.addData("Turret pos: ", turret.getPosition());
         telemetry.addData("Turret target: ", turret.getTarget());
-
+*/
 
         if (gamepad2.yWasPressed()) {
-            newVelocity = 1100;
+            newVelocity = 1080;
             topMotor.setVelocity(newVelocity);
             botMotor.setVelocity(-newVelocity);
         } else if (gamepad2.aWasPressed()) {
@@ -192,31 +195,53 @@ public class DriveOpMode extends OpMode {
         telemetry.addData("Pass velocity: ", passupMotor.getVelocity());
 
         //Button for drivers, can switch when hive tips so turret can swap sides
-        if (gamepad1.aWasPressed())
+        if (gamepad1.aWasReleased())
         {
             limelight.pipelineSwitch(2);
-            telemetry.addLine("I'm looking at the BLUE FLOWER side!");
+            currentSide = "I'm looking at the BLUE FLOWER side!";
+            //telemetry.addLine("I'm looking at the BLUE FLOWER side!");
         }
-        else if (gamepad1.bWasPressed())
+        else if (gamepad1.bWasReleased())
         {
             limelight.pipelineSwitch(0);
-            telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
+            currentSide = "I'm looking at the BLUE OPPOSITE side!";
+            //telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
         }
 
+        telemetry.addLine(currentSide);
+        telemetry.addData("This is my Tx", limelight.getTx());
         //this is straight up last season's code, was hoping to use skeleton
-        //limelight.uploadPipeline();
+
+        limelight.updateLimelight();
         limelight.scanHive();
-        if (limelight.resultWorks() && limelight.getTx() > 1.7)
+        if (limelight.resultWorks() && limelight.getTx() > 5)
         {
-            turret.update2(-.4);
+            turret.update2(-.3);
         }
-        else if (limelight.resultWorks() && limelight.getTx() < -1.7)
+        else if (limelight.resultWorks() && limelight.getTx() < -5)
         {
-            turret.update2(.4);
+            turret.update2(.3);
         }
         else
         {
             turret.update2(0);
+        }
+
+        if (gamepad2.rightBumperWasPressed()) {
+            newVelocity = -1000;
+            topMotor.setVelocity(newVelocity);
+            botMotor.setVelocity(-newVelocity);
+
+            // check velocity
+            if (Math.abs(botMotor.getVelocity() - newVelocity) < 25) {
+
+                // start intake
+                intake.setPower(-1);
+
+                passThrough.setPower(.8);
+
+                passupMotor.setPower(1);
+            }
         }
     }
 }
