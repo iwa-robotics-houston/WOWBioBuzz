@@ -75,8 +75,11 @@ public class DriveOpMode extends OpMode {
         topMotor = hardwareMap.get(DcMotorEx.class, "topMotor");
         botMotor = hardwareMap.get(DcMotorEx.class, "bottomMotor");
 
+
         topMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
         botMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
+
+
         botMotor.setPositionPIDFCoefficients(5.0);
 
         telemetry.setMsTransmissionInterval(11);
@@ -95,10 +98,10 @@ public class DriveOpMode extends OpMode {
         passThrough.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passThrough.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        // passupMotor = hardwareMap.get(CRServo.class, "passup");
         passupMotor = hardwareMap.get(DcMotorEx.class, "passUpMotor");
-        passupMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        //passupMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passupMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        passupMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
 
         imu = hardwareMap.get(GoBildaPinpointDriver.class, "imu");
 
@@ -153,9 +156,9 @@ public class DriveOpMode extends OpMode {
 
 
         if (gamepad2.dpad_right) {
-            passupMotor.setPower(1);
+            passupMotor.setPower(.5);
         } else if (gamepad2.dpad_left) {
-            passupMotor.setPower(-1);
+            passupMotor.setPower(-.5);
         } else {
             passupMotor.setPower(0);
         }
@@ -228,9 +231,8 @@ public class DriveOpMode extends OpMode {
         }
 
         if (gamepad2.rightBumperWasPressed()) {
-            newVelocity = -1000;
             topMotor.setVelocity(newVelocity);
-            botMotor.setVelocity(-newVelocity);
+            botMotor.setVelocity(newVelocity);
 
             // check velocity
             if (Math.abs(botMotor.getVelocity() - newVelocity) < 25) {
