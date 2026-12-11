@@ -14,8 +14,8 @@ public class Auto2Feet extends LinearOpMode {
     private DcMotor leftMotor, rightMotor;
 
     // ---- FILL THESE IN ----
-    static final double TICKS_PER_REV = 28 * 13.7;     // 5203 312 RPM motor. Check your motor's spec
-    static final double WHEEL_DIAMETER_IN = 3.5;   // measure your wheel
+    static final double TICKS_PER_REV = 28 * 13.7;
+    static final double WHEEL_DIAMETER_IN = 3.5;
     // -----------------------
 
     static final double TICKS_PER_INCH = TICKS_PER_REV / (Math.PI * WHEEL_DIAMETER_IN);
