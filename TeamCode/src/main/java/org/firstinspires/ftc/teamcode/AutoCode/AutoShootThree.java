@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.AutoCode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -12,7 +11,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 public class AutoShootThree extends LinearOpMode {
 
     private DcMotor leftMotor, rightMotor;
-    private DcMotorEx topMotor, botMotor, passThrough;
+    private DcMotorEx topMotor, botMotor, passThrough, intake;
     private DcMotorEx passUp;
 
     // drive which has the same numbers as 2feet auto
@@ -28,11 +27,12 @@ public class AutoShootThree extends LinearOpMode {
 
     static final double TICKS_PER_INCH = TICKS_PER_REV / (Math.PI * WHEEL_DIAMETER_IN);
 
-    // LAUNCHER (about the same code as teleop)
-    static final int LAUNCH_VELOCITY = 1400;
+    // LAUNCHER (same numbers as RedOpMode)
+    static final int LAUNCH_VELOCITY = 980;
     static final double SPINUP_TIMEOUT_SEC = 3.0;  // max time to wait for the wheels to get up to speed
     static final double FEED_SECONDS = 4.0;        // how long to feed the 3 balls (tune this)
-    static final double PASS_THROUGH_POWER = 1.0;
+    static final double INTAKE_POWER = -1.0;
+    static final double PASS_THROUGH_POWER = 0.8;
     static final double PASS_UP_POWER = 1.0;
     // ---------------------------------------------------------
 
@@ -44,6 +44,7 @@ public class AutoShootThree extends LinearOpMode {
         botMotor = hardwareMap.get(DcMotorEx.class, "bottomMotor");
         passThrough = hardwareMap.get(DcMotorEx.class, "passThrough");
         passUp = hardwareMap.get(DcMotorEx.class, "passUpMotor");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
 
         leftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         rightMotor.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -53,8 +54,14 @@ public class AutoShootThree extends LinearOpMode {
 
         topMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         botMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
         passThrough.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passThrough.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        passUp.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        // same setup the TeleOp gets from DriveTrain.init
+        intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intake.setDirection(DcMotorSimple.Direction.REVERSE);
 
         waitForStart();
 
@@ -116,7 +123,8 @@ public class AutoShootThree extends LinearOpMode {
             telemetry.update();
         }
 
-        // feed the balls up into the launcher
+        // feed the balls up into the launcher (same as the TeleOp shoot macro)
+        intake.setPower(INTAKE_POWER);
         passThrough.setPower(PASS_THROUGH_POWER);
         passUp.setPower(PASS_UP_POWER);
 
@@ -124,10 +132,12 @@ public class AutoShootThree extends LinearOpMode {
         while (opModeIsActive() && feedTimer.seconds() < FEED_SECONDS) {
             telemetry.addData("Feeding", feedTimer.seconds());
             telemetry.addData("Top velocity", topMotor.getVelocity());
+            telemetry.addData("Bottom velocity", botMotor.getVelocity());
             telemetry.update();
         }
 
         // stop everything
+        intake.setPower(0);
         passThrough.setPower(0);
         passUp.setPower(0);
         topMotor.setVelocity(0);
