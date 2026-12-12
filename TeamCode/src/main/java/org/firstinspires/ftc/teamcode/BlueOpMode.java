@@ -146,18 +146,18 @@ public class BlueOpMode extends OpMode {
         //can be combined together or combined with launcher
         // CHANGED: same buttons, now driving a motor
         if (gamepad2.dpad_up) {
-            passThrough.setPower(.8);
+            passThrough.setPower(.7);
         } else if (gamepad2.dpad_down) {
-            passThrough.setPower(-.8);
+            passThrough.setPower(-.7);
         } else {
             passThrough.setPower(0);
         }
 
 
         if (gamepad2.dpad_right) {
-            passupMotor.setPower(.6);
+            passupMotor.setPower(.5);
         } else if (gamepad2.dpad_left) {
-            passupMotor.setPower(-.6);
+            passupMotor.setPower(-.5);
         } else {
             passupMotor.setPower(0);
         }
@@ -174,7 +174,7 @@ public class BlueOpMode extends OpMode {
 */
 
         if (gamepad2.yWasPressed()) {
-            newVelocity = 940;
+            newVelocity = 880;
             topMotor.setVelocity(newVelocity);
             botMotor.setVelocity(-newVelocity);
         } else if (gamepad2.aWasPressed()) {
@@ -229,9 +229,9 @@ public class BlueOpMode extends OpMode {
             turret.update2(0);
         }
 
-        double velocityCheck = Math.abs(botMotor.getVelocity() - newVelocity);
+        double velocityCheck = Math.abs(botMotor.getVelocity() + newVelocity);
         telemetry.addData("Velocity check: ", velocityCheck);
-        if (gamepad2.rightBumperWasPressed() && velocityCheck < 50) {
+        if (gamepad2.right_bumper && velocityCheck < 50) {
             //topMotor.setVelocity(newVelocity);
             //botMotor.setVelocity(newVelocity);
             telemetry.addLine("I'm shooting!");
@@ -239,7 +239,7 @@ public class BlueOpMode extends OpMode {
             //if (Math.abs(botMotor.getVelocity() - newVelocity) < 50) {
 
                 // start intake
-                intake.setPower(-1);
+                intake.setPower(1);
 
                 passThrough.setPower(.8);
 

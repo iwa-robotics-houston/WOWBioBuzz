@@ -29,6 +29,9 @@ public class AutoShootThree extends LinearOpMode {
 
     // LAUNCHER (same numbers as RedOpMode)
     static final int LAUNCH_VELOCITY = 980;
+    // NEW: which way each launcher wheel spins. Flip a 1 to -1 (or -1 to 1) to reverse that wheel.
+    static final int TOP_SIGN = -1;                // CHANGED: was 1
+    static final int BOTTOM_SIGN = 1;              // CHANGED: was -1
     static final double SPINUP_TIMEOUT_SEC = 3.0;  // max time to wait for the wheels to get up to speed
     static final double FEED_SECONDS = 4.0;        // how long to feed the 3 balls (tune this)
     static final double INTAKE_POWER = -1.0;
@@ -69,8 +72,7 @@ public class AutoShootThree extends LinearOpMode {
         moveInches(DRIVE_INCHES, DRIVE_INCHES);
 
         // start the launcher wheels now so they're at speed after the turn
-        topMotor.setVelocity(LAUNCH_VELOCITY);
-        botMotor.setVelocity(-LAUNCH_VELOCITY);
+        startLauncher();                                   // CHANGED: uses the new method
 
         // 2. turn 90 degrees
         turn(TURN_DEGREES);
@@ -83,6 +85,12 @@ public class AutoShootThree extends LinearOpMode {
 
         // 5. we are back where we started
         moveInches(-DRIVE_INCHES, -DRIVE_INCHES);
+    }
+
+    // NEW: one place that sets the launcher wheel directions
+    private void startLauncher() {
+        topMotor.setVelocity(TOP_SIGN * LAUNCH_VELOCITY);
+        botMotor.setVelocity(BOTTOM_SIGN * LAUNCH_VELOCITY);
     }
 
     // positive degrees = left turn, negative = right turn
@@ -109,9 +117,7 @@ public class AutoShootThree extends LinearOpMode {
     }
 
     private void shoot() {
-        // same directions as teleop
-        topMotor.setVelocity(LAUNCH_VELOCITY);
-        botMotor.setVelocity(-LAUNCH_VELOCITY);
+        startLauncher();                                   // CHANGED: uses the new method
 
         // wait until both wheels are close to full speed or it gives up
         ElapsedTime spinTimer = new ElapsedTime();
