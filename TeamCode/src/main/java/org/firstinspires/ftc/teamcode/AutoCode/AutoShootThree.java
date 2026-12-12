@@ -13,7 +13,7 @@ public class AutoShootThree extends LinearOpMode {
 
     private DcMotor leftMotor, rightMotor;
     private DcMotorEx topMotor, botMotor, passThrough;
-    private CRServo passUp;
+    private DcMotorEx passUp;
 
     // drive which has the same numbers as 2feet auto
     static final double TICKS_PER_REV = 28 * 13.7;
@@ -43,7 +43,7 @@ public class AutoShootThree extends LinearOpMode {
         topMotor = hardwareMap.get(DcMotorEx.class, "topMotor");
         botMotor = hardwareMap.get(DcMotorEx.class, "bottomMotor");
         passThrough = hardwareMap.get(DcMotorEx.class, "passThrough");
-        passUp = hardwareMap.get(CRServo.class, "passup");
+        passUp = hardwareMap.get(DcMotorEx.class, "passUpMotor");
 
         leftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         rightMotor.setDirection(DcMotorSimple.Direction.FORWARD);

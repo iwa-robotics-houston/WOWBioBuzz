@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -27,7 +26,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Turret;   // NEW
 //import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 
 @TeleOp
-public class DriveOpMode extends OpMode {
+public class RedOpMode extends OpMode {
 
     Limelight limelight;
     ServoAprilTag pulley = new ServoAprilTag();
@@ -156,9 +155,9 @@ public class DriveOpMode extends OpMode {
 
 
         if (gamepad2.dpad_right) {
-            passupMotor.setPower(.5);
+            passupMotor.setPower(.7);
         } else if (gamepad2.dpad_left) {
-            passupMotor.setPower(-.5);
+            passupMotor.setPower(-.7);
         } else {
             passupMotor.setPower(0);
         }
@@ -175,7 +174,7 @@ public class DriveOpMode extends OpMode {
 */
 
         if (gamepad2.yWasPressed()) {
-            newVelocity = 1080;
+            newVelocity = 980;
             topMotor.setVelocity(newVelocity);
             botMotor.setVelocity(-newVelocity);
         } else if (gamepad2.aWasPressed()) {
@@ -200,15 +199,15 @@ public class DriveOpMode extends OpMode {
         //Button for drivers, can switch when hive tips so turret can swap sides
         if (gamepad1.aWasReleased())
         {
-            limelight.pipelineSwitch(2);
-            currentSide = "I'm looking at the BLUE FLOWER side!";
-            //telemetry.addLine("I'm looking at the BLUE FLOWER side!");
+            limelight.pipelineSwitch(4);
+            currentSide = "I'm looking at the RED FLOWER (OPPOSITE) side!";
+            //telemetry.addLine("I'm looking at the RED FLOWER side!");
         }
         else if (gamepad1.bWasReleased())
         {
-            limelight.pipelineSwitch(0);
-            currentSide = "I'm looking at the BLUE OPPOSITE side!";
-            //telemetry.addLine("I'm looking at the BLUE OPPOSITE side!");
+            limelight.pipelineSwitch(3);
+            currentSide = "I'm looking at the RED AUDIENCE (NO FLOWER) side!";
+            //telemetry.addLine("I'm looking at the RED OPPOSITE side!");
         }
 
         telemetry.addLine(currentSide);
