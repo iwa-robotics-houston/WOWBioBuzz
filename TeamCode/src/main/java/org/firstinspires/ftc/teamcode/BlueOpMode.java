@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.LauncherTest.LauncherUtils;
 import org.firstinspires.ftc.teamcode.mechanisms.DriveTrain;
 import org.firstinspires.ftc.teamcode.mechanisms.Limelight;
@@ -100,7 +101,6 @@ public class BlueOpMode extends OpMode {
         passupMotor = hardwareMap.get(DcMotorEx.class, "passUpMotor");
         //passupMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         passupMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        passupMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, motCoefficients);
 
         imu = hardwareMap.get(GoBildaPinpointDriver.class, "imu");
 
@@ -229,20 +229,22 @@ public class BlueOpMode extends OpMode {
             turret.update2(0);
         }
 
-        if (gamepad2.rightBumperWasPressed()) {
-            topMotor.setVelocity(newVelocity);
-            botMotor.setVelocity(newVelocity);
-
+        double velocityCheck = Math.abs(botMotor.getVelocity() - newVelocity);
+        telemetry.addData("Velocity check: ", velocityCheck);
+        if (gamepad2.rightBumperWasPressed() && velocityCheck < 50) {
+            //topMotor.setVelocity(newVelocity);
+            //botMotor.setVelocity(newVelocity);
+            telemetry.addLine("I'm shooting!");
             // check velocity
-            if (Math.abs(botMotor.getVelocity() - newVelocity) < 25) {
+            //if (Math.abs(botMotor.getVelocity() - newVelocity) < 50) {
 
                 // start intake
                 intake.setPower(-1);
 
                 passThrough.setPower(.8);
 
-                passupMotor.setPower(1);
-            }
+                passupMotor.setPower(.6);
+            //}
         }
     }
 }
